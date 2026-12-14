@@ -1,0 +1,58 @@
+digraph MER {
+  rankdir=LR; splines=polyline; nodesep=0.6; ranksep=1.0;
+  graph [fontname="Helvetica", labelloc=t, label="MER normalizado (3FN) - VetPro", fontsize=20];
+  node [shape=plain, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, color="#0f3d3e"];
+
+  tutor [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#0f3d3e"><font color="white"><b>TUTOR</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> rut VARCHAR(10)</td></tr>
+    <tr><td align="left">nombre_completo VARCHAR(100)</td></tr>
+    <tr><td align="left">telefono CHAR(9)</td></tr></table>>];
+
+  paciente [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#ee6c4d"><font color="white"><b>PACIENTE</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> codigo VARCHAR(7)</td></tr>
+    <tr><td align="left"><b>FK</b> id_tipo TINYINT</td></tr>
+    <tr><td align="left"><b>FK</b> id_estado TINYINT</td></tr>
+    <tr><td align="left"><b>FK</b> rut_tutor VARCHAR(10)</td></tr>
+    <tr><td align="left">nombre VARCHAR(40)</td></tr>
+    <tr><td align="left">raza VARCHAR(40)</td></tr>
+    <tr><td align="left">anio_nacimiento SMALLINT</td></tr>
+    <tr><td align="left">peso_kg DECIMAL(5,2)</td></tr></table>>];
+
+  tipo [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#0f3d3e"><font color="white"><b>TIPO_PACIENTE</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id_tipo TINYINT</td></tr>
+    <tr><td align="left">nombre VARCHAR(20)</td></tr></table>>];
+
+  estado [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#0f3d3e"><font color="white"><b>ESTADO</b></font></td></tr>
+    <tr><td align="left"><b>PK</b> id_estado TINYINT</td></tr>
+    <tr><td align="left">nombre VARCHAR(20)</td></tr></table>>];
+
+  perro [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#3f8f8a"><font color="white"><b>PERRO</b></font></td></tr>
+    <tr><td align="left"><b>PK, FK</b> codigo VARCHAR(7)</td></tr>
+    <tr><td align="left">tamano VARCHAR(10)</td></tr>
+    <tr><td align="left">vacunas TINYINT</td></tr></table>>];
+
+  gato [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#3f8f8a"><font color="white"><b>GATO</b></font></td></tr>
+    <tr><td align="left"><b>PK, FK</b> codigo VARCHAR(7)</td></tr>
+    <tr><td align="left">pelaje VARCHAR(10)</td></tr>
+    <tr><td align="left">esterilizado BOOLEAN</td></tr></table>>];
+
+  ave [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="white">
+    <tr><td bgcolor="#3f8f8a"><font color="white"><b>AVE</b></font></td></tr>
+    <tr><td align="left"><b>PK, FK</b> codigo VARCHAR(7)</td></tr>
+    <tr><td align="left">envergadura_cm DECIMAL(5,1)</td></tr>
+    <tr><td align="left">dieta VARCHAR(15)</td></tr></table>>];
+
+  tutor -> paciente [dir=both, arrowtail=tee, arrowhead=crowtee, label="  cuida (1 : N)  "];
+  tipo -> paciente [dir=both, arrowtail=tee, arrowhead=crow, label="  clasifica (1 : N)  "];
+  estado -> paciente [dir=both, arrowtail=tee, arrowhead=crow, label="  situa (1 : N)  "];
+  paciente -> perro [dir=both, arrowtail=tee, arrowhead=teeodot, label="  es un (1 : 0..1)  "];
+  paciente -> gato [dir=both, arrowtail=tee, arrowhead=teeodot, label="  es un (1 : 0..1)  "];
+  paciente -> ave [dir=both, arrowtail=tee, arrowhead=teeodot, label="  es un (1 : 0..1)  "];
+}

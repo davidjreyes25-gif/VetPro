@@ -1,0 +1,18 @@
+# Compilacion y dependencias
+target/
+*.class
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+nbproject/
+nbactions.xml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
